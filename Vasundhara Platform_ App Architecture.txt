@@ -1,0 +1,70 @@
+﻿PROJECT: VASUNDHARA Architecture Overview
+Precision Subsidy Intelligence & Decision Engine
+1. High-Level Architectural Design
+The system follows a Cloud-Native Microservices pattern.
+* Frontend: Flutter-based Mobile App (for Runners) & React-based Web Dashboard (for Admin/Govt).
+* Logic Engine: Google Vertex AI (Gemini 2.5 Flash-Lite) acting as the Deterministic Math Compiler.
+* Integration Layer: A Secure API Gateway that handles OAuth2.0 handshakes with Govt. G2B (Government-to-Business) Portals.
+* Database: PostgreSQL (for relational farmer data) + Redis (for caching high-frequency STCR equations).
+________________
+2. Component-Level Data Flow & User Journeys
+Journey A: The Farmer & Runner (Enrollment & Sampling)
+* Step 1: Runner meets Farmer. Runner inputs Farmer’s Mobile or Kalyan ID.
+* API Call 1 (GET /agristack/v1/farmer): Request sent to AgriStack UFSI.
+   * Payload: { "kalyan_id": "AP-NTR-12345" }
+   * Response: Returns Name, Land Survey Number, and Crop Category (Verified Data).
+* Step 2: Runner tags a physical sample bag. The app captures GPS coordinates of the plot.
+* Step 3: Data is synced to the Vasundhara Cloud.
+Journey B: The Tester/Technician (Analysis & Engine)
+* Step 1: Technician receives the soil bag at the village lab.
+* Step 2: Technician performs the test using the Digital Kit. The Kit sends N-P-K-pH-Organic Carbon values via Bluetooth to the Technician’s App.
+* Step 3: Technician confirms the "Target Yield" (e.g., 5.5 Tonnes/Ha for Paddy).
+* API Call 2 (POST /gemini-stcr/v1/compute): * Payload: { "soil_data": {...}, "math_model": "ANGRAU_Paddy_Rabi_2026", "target_yield": 5.5 }
+   * Engine Logic: Gemini executes the STCR equation: $FN = 4.35(T) - 0.52(SN)$.
+   * Response: Returns precise bags of Urea, DAP, and MOP required.
+Journey C: The IFMS Voucher Issuance (The Shadow Audit)
+* Step 1: Once the prescription is generated, the system creates an e-RUPI request.
+* API Call 3 (POST /ifms/v2/voucher/issue): * Payload: { "kalyan_id": "AP-NTR-12345", "fertilizer_limit": {"urea": 2, "dap": 1}, "valid_upto": "2026-06-30" }
+   * Action: IFMS locks this "Shadow Voucher" against the farmer's ID.
+* Step 2 (The Farmer): Farmer receives an SMS with a QR code.
+* Step 3 (The Retailer/PoS): When the farmer visits the shop in June, the PoS machine pings IFMS. IFMS returns: "Farmer needs 2 bags of Urea based on Project Vasundhara. Limit 3 bags total."
+Journey D: The Administrative Dashboard (The Policy Impetus)
+* User: District Agriculture Officer (DAO) or ANGRAU Scientist.
+* Data Flow: The Dashboard aggregates live data from the Postgres DB.
+* Analytics Visualization:
+   * Heatmaps: Areas of high Phosphorus deficiency in NTR District.
+   * Savings Tracker: Real-time calculation of Subsidy Saved = (Recommended Urea - Actual Urea Sold) × ₹2,200.
+   * Baseline Analysis: Scientists compare "Voucher Advice" vs "Farmer's Historical Usage" to calculate the Leakage Ratio.
+________________
+3. Data Flow Diagram (Summary of API Handshakes)
+Origin
+	Target
+	Protocol
+	Data Exchanged
+	Vasundhara App
+	AgriStack
+	REST/JSON
+	Kalyan ID $\rightarrow$ Land/Crop Records
+	Vasundhara Cloud
+	Gemini AI
+	gRPC/Vertex
+	Soil Values $\rightarrow$ STCR Prescription
+	Vasundhara Cloud
+	iFMS Server
+	REST/OAuth2
+	Prescription $\rightarrow$ e-RUPI Voucher ID
+	iFMS Server
+	Retail PoS
+	ISO8583
+	Voucher ID $\rightarrow$ Restricted Subsidy Sale
+	________________
+4. Security & Compliance Architecture
+* Data Fiduciary Layer: No farmer PII (Personally Identifiable Information) is stored on the Runner's device. It resides in the Google India-Sovereign Cloud.
+* Integrity: Every STCR calculation is digitally signed by the Vasundhara Engine to prevent tampering with fertilizer limits.
+* Audit Trail: Every transaction is logged with a timestamp and Geo-tag, ensuring the "Shadow Audit" is 100% verifiable by ANGRAU and the State Government.
+________________
+Architect's Note for the Project Report:
+"This architecture ensures that Project Vasundhara is not just a software tool, but a Digital Public Infrastructure (DPI) plug-in. By completing the 'May Sprint' before June transplantation, we provide the government with the first-ever 'Pre-Sowing Fiscal Roadmap' for the NTR District."
+Architect’s Final Recommendation
+"By choosing an AI-First Architecture, RS Aero Agri Services is trading high 'Fixed Development Costs' for low 'Variable API Costs.' This ensures that the majority of the grant money is spent where it matters most: in the fields of NTR District during the May Sprint. >
+Our build strategy is 'Frugal but Frontier'—it uses world-class AI to solve local fiscal problems, making it the most attractive proposal for the ANGRAU Poshan Incubator in 2026."

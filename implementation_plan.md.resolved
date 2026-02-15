@@ -1,0 +1,82 @@
+# Implementation Plan: Vasundhara STCR Fertilizer Recommendation System
+
+This plan outlines the end-to-end design for a system that uses OpenAI/Gemini APIs to recommend fertilizer dosages based on soil test reports using the STCR (Soil Test Crop Response) methodology.
+
+## System Architecture
+
+The system follows a modern decoupled architecture:
+
+```mermaid
+graph TD
+    A[React Frontend] -->|Soil Test Data / File| B[FastAPI Backend]
+    B -->|Fetch Constants| C[(PostgreSQL DB)]
+    B -->|Structured Data| D[Prompt Builder]
+    D -->|Generated Prompt| E[OpenAI/Gemini API]
+    E -->|JSON Response| B
+    B -->|Final Prescription| A
+    B -->|Save History| C
+```
+
+## Proposed Components
+
+### 1. Frontend (React)
+- **Form Interface**: Dynamic input for Farmer ID, Crop Type (Paddy, Groundnut, Sunflower, etc.), and Soil Type (Red, Black, etc.).
+- **Manual Data Entry**: Input fields for N, P, K, S, Zn, Fe, Cu, Mn, Bo, pH, EC, OC.
+- **File Upload**: Capability to upload PDF/Text reports (parsed on the backend or via AI).
+- **Dashboard**: Visual representation of nutrient gaps and recommendation history.
+
+### 2. Backend (FastAPI)
+- **Database Schema**:
+  - `farmers`: Stores `farmer_id`, name, location.
+  - `soil_tests`: Stores `test_id`, `farmer_id`, timestamp, and raw nutrient values.
+  - `stcr_constants`: Stores `NR`, `Cs`, `Cf` coefficients per crop and soil type (e.g., for Paddy in NTR district).
+- **Endpoints**:
+  - `POST /analyze/manual`: Process manual soil test values.
+  - `POST /analyze/upload`: Process soil test report files.
+  - `GET /history/{farmer_id}`: Retrieve past recommendations.
+
+### 3. Intelligence Layer (AI Integration)
+- **STCR Engine**: A module that applies the formula `F = (NR * T) - (Cs/Cf * STV)`.
+- **Prompt Builder**:
+  - Injects raw STCR calculation results into a rich context for the AI.
+  - Includes target yield (T) and soil health parameters (pH, EC, etc.) to refine advice.
+- **AI Model**: Gemini 2.5 Flash-Lite (as per project report) or OpenAI GPT-4o.
+
+## Prompt Engineering Strategy
+
+The prompt will be structured to act as an "Agronomy Expert". 
+
+**System Prompt Snippet:**
+> You are an expert Agronomist specializing in the STCR (Soil Test Crop Response) methodology. Your task is to provide a precise fertilizer prescription based on calculated STCR values and secondary soil health parameters.
+
+**User Prompt Structure:**
+- **Inputs**: 
+  - Crop: {crop_type}
+  - Soil: {soil_type}
+  - Calculated NPK (STCR): {calculated_n_kg_ha}, {calculated_p_kg_ha}, {calculated_k_kg_ha}
+  - Secondary/Micro: S={s}, Zn={zn}, Fe={fe}...
+  - Qualitative: pH={ph}, OC={oc}, EC={ec}
+- **Constraints**: 
+  - Provide recommendations in standard fertilizer bags (e.g., Urea, SSP/DAP, MOP).
+  - Include an application schedule (Basal, Top-dressing).
+  - Explain the reasoning (e.g., "High pH requires S application").
+
+## Verification Plan
+
+### Automated Tests
+- **Backend Unit Tests**: Verify the STCR math logic for a set of known coefficients and soil test values.
+- **Schema Validation**: Ensure Pydantic models correctly parse AI responses.
+
+### Manual Verification
+1. **End-to-End Walkthrough**:
+   - Provide a sample soil test report (e.g., N=150, P=20, K=180).
+   - Select "Paddy" as the crop.
+   - Verify that the system retrieves correct NR/Cs/Cf constants.
+   - Verify that the AI output includes the correct number of 50kg bags for Urea, DAP, and MOP.
+2. **UI Inspection**: Verify that the "Nutrient Gap" chart correctly reflects the soil test values against standard requirements.
+
+## Next Steps
+- [ ] Initialize the FastAPI repository.
+- [ ] Seed the database with sample STCR coefficients for 5 common crops.
+- [ ] Build the Prompt Builder module.
+- [ ] Create the React frontend skeleton.

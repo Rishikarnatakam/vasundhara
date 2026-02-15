@@ -1,0 +1,45 @@
+﻿Project Report Lite: Project Vasundhara
+By: RS Aero Agri Services
+1. Executive Summary
+Project Vasundhara is a "Zero-Cost to Government" initiative designed to bridge the gap between soil science and actual fertilizer application. By leveraging Gemini-powered STCR (Soil Test Crop Response) algorithms, the project provides plot-specific fertilizer prescriptions delivered via e-RUPI Vouchers. This ensures fiscal efficiency for the state under the PM-PRANAM mandate while maximizing crop yields for farmers in the NTR District.
+________________
+2. Architectural Design
+The architecture is built on a "Model-Agnostic" framework, ensuring it can plug into India's emerging Bharat VISTAAR (Digital Agriculture Mission) infrastructure.
+Core Components:
+* The Physical Layer: 10 "Sample Runners" equipped with mobile soil testing kits (Harvesto/Krishitantra) and the Vasundhara App.
+* The Intelligence Layer (Gemini Engine): A private, enterprise-grade instance of Gemini 2.5 Flash-Lite hosted on Google Cloud India. This engine is trained specifically on ANGRAU’s STCR equations.
+* The Data Interface (AgriStack/iFMS): The system authenticates farmers via their Kalyan ID (AgriStack) and monitors actual fertilizer purchases through the iFMS (Integrated Fertilizer Management System).
+* The Financial Layer (e-RUPI): An NPCI-linked gateway that generates purpose-specific digital vouchers for the recommended fertilizer quantities.
+________________
+3. Data Flow Diagram
+The data moves through four critical stages to ensure a seamless "Lab-to-Land" experience:
+1. Collection: Runner scans Farmer’s Kalyan ID $\rightarrow$ Soil sample tested $\rightarrow$ Data uploaded to Vasundhara App.
+2. Processing: App sends JSON payload (Soil NPK + Crop Type + Target Yield) to the Gemini STCR Engine.
+3. Prescription: Gemini executes the STCR math $\rightarrow$ Returns a precise "Prescription JSON" (Bags of Urea/DAP/MOP needed).
+4. Issuance: Prescription triggers the creation of an e-RUPI Voucher $\rightarrow$ Sent to Farmer’s phone via SMS/WhatsApp $\rightarrow$ Scanned by Retailer at the time of purchase.
+________________
+4. Phase Milestone Delivery (Kharif 2026)
+The project is structured as a Concurrent Shadow Pilot to establish a baseline for subsidy leakage.
+Phase
+	Timeline
+	Milestone
+	Key Deliverable
+	Phase 1
+	Feb - April 2026
+	Development
+	Integration of Gemini STCR Engine with ANGRAU math.
+	Phase 2
+	May 2026
+	The May Sprint
+	5,000 Soil Tests concluded in NTR District before June transplantation.
+	Phase 3
+	June - Sept 2026
+	The Shadow Audit
+	Tracking 5,000 farmers' actual iFMS purchases vs. prescriptions.
+	Phase 4
+	Oct - Dec 2026
+	Policy Impact
+	Presentation of "Subsidy Leakage Audit" to the Agriculture Commissioner.
+	________________
+________________
+Citations: Information regarding the state of agriculture in January 2026, including the emphasis on digital agriculture, AI-driven monitoring, and the rise of soil health intelligence, is derived from the Agriculture Today report. Details on IFFCO's soil testing services and their vision for 2026, including AI and blockchain-based testing modules, are also cited from this source.

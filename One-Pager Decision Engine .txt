@@ -1,0 +1,35 @@
+﻿PROJECT VASUNDHARA
+Precision Subsidy Intelligence & Decision Engine
+RS Aero Agri Services | Focus: Fiscal Agri-Tech & Digital Public Infrastructure (DPI)
+Founder: Rana Samineni | Target: NTR District, AP (Kharif 2026)
+________________
+1. THE MISSION
+To convert ANGRAU’s Soil Test Crop Response (STCR) science into a real-time Decision Engine that eliminates fertilizer wastage, optimizes soil health, and triggers state-wide savings under the PM-PRANAM mandate.
+2. THE CHALLENGE: The ₹9,000 Cr "Blind" Subsidy
+* Fiscal Leakage: Andhra Pradesh spends ~₹9,000 Cr annually on fertilizer subsidies. Research suggests 30% is wasted due to "generic" application.
+* The Point-of-Sale Gap: Soil Health Cards are static and paper-based; they are currently not linked to the Point-of-Sale (PoS) system where the purchase decision happens.
+
+
+3. THE SOLUTION: The AI-STCR Bridge
+Project Vasundhara is a Bharat VISTAAR-compliant digital infrastructure that links soil science directly to the e-RUPI ecosystem.
+* The Engine: Powered by a private, enterprise-grade Gemini 2.5 Reasoning Engine acting as a Deterministic Math Compiler for ANGRAU’s STCR equations.
+* The Voucher: Instead of generic subsidies, farmers receive purpose-specific e-RUPI Vouchers locked to the exact fertilizer quantity their soil requires.
+* The Shadow Audit: Our concurrent pilot tracks actual PoS sales vs. AI-prescriptions to provide the state’s first "Subsidy Leakage Audit."
+4. KHARIF 2026 PILOT: "THE MAY SPRINT"
+* Scope: 10,000 Acres | 5,000 Farmers | Kanchikacherla & Nandigama Clusters.
+* Labor Innovation: Utilizing the VB-GRAMG (formerly MGNREGA) Act 2025 workforce. Transitioning manual labor to "Digital Soil Technicians" under Project LIFE.
+* Deadline: Testing and voucher issuance to be 100% complete by May 31, 2026.
+5. TECHNOLOGY & SOVEREIGNTY
+* Compliance: 100% DPDP Act 2023 compliant.
+* Sovereignty: Hosted on Google Cloud India (Sovereign Region); data is never used for public AI training.
+* Integrity: Integrated with AgriStack (Kalyan ID) and iFMS API protocols.
+* ________________
+Contact: Rana Samineni, Founder
+RS Aero Agri Services [Phone Number] | [Email Address] | [Website/LinkedIn]
+________________
+6. FINANCIAL ROADMAP (Stacked Grant Model)
+We are seeking incubation to unlock a ₹64.5 Lakhs non-dilutive funding stack:
+* ₹25.0L (RKVY-RAFTAAR): Software Build & Gemini-STCR Integration.
+* ₹20.0L (SISFS): 12-month Opex for the "Runner" Force.
+* ₹15.0L (PM-PRANAM): Testing Reagents & Field Logistics.
+* ₹4.5L (VLSTL): Lab Hardware Subsidy.
